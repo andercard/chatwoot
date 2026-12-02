@@ -1,4 +1,3 @@
-import { FEATURE_FLAGS } from '../../../../featureFlags';
 import { frontendURL } from '../../../../helper/URLHelper';
 
 export default {
@@ -12,17 +11,22 @@ export default {
           name: 'settings_data_imports',
           component: () => import('./Index.vue'),
           meta: {
-            featureFlag: FEATURE_FLAGS.DATA_IMPORT,
-            permissions: ['administrator'],
+            permissions: ['administrator', 'contact_manage'],
+            reuseOnQueryChange: true,
           },
+        },
+        {
+          path: 'exports/:dataExportId',
+          name: 'settings_data_export_show',
+          component: () => import('./ExportShow.vue'),
+          meta: { permissions: ['administrator', 'contact_manage'] },
         },
         {
           path: ':dataImportId',
           name: 'settings_data_import_show',
           component: () => import('./Show.vue'),
           meta: {
-            featureFlag: FEATURE_FLAGS.DATA_IMPORT,
-            permissions: ['administrator'],
+            permissions: ['administrator', 'contact_manage'],
           },
         },
       ],

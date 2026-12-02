@@ -42,10 +42,12 @@ class Channel::Whatsapp < ApplicationRecord
     'longitude' => ->(value) { value.is_a?(Numeric) && value.between?(-180, 180) }
   }.freeze
   before_validation :ensure_webhook_verify_token
+  before_validation :ensure_webhook_token
 
   validates :provider, inclusion: { in: PROVIDERS }
   validates :phone_number, presence: true, uniqueness: true
   validate :validate_provider_config, unless: -> { persisted? && (changed - ['locations']).empty? }
+  validate :validate_app_secret, if: :app_secret_required?
   validate :validate_locations
 
   after_create :sync_templates
@@ -134,6 +136,10 @@ class Channel::Whatsapp < ApplicationRecord
     before&.dig('source') == 'embedded_signup' && after['source'] != 'embedded_signup'
   end
 
+  def app_secret_pending?
+    manual_cloud_setup? && provider_config['app_secret'].blank?
+  end
+
   def mark_message_templates_updated
     # rubocop:disable Rails/SkipsModelValidations
     update_column(:message_templates_last_updated, Time.zone.now)
@@ -177,8 +183,37 @@ class Channel::Whatsapp < ApplicationRecord
     provider_config['webhook_verify_token'] ||= SecureRandom.hex(16) if provider == 'whatsapp_cloud'
   end
 
+  def ensure_webhook_token
+    return unless provider == 'default'
+
+    # Derived for existing channels so concurrent saves register the same token with 360dialog.
+    provider_config['webhook_token'] ||= if new_record?
+                                           SecureRandom.hex(16)
+                                         else
+                                           OpenSSL::HMAC.hexdigest('SHA256', Rails.application.secret_key_base, "whatsapp_webhook_token:#{id}")
+                                         end
+  end
+
   def validate_provider_config
+    return if errors.any?
+
     errors.add(:provider_config, 'Invalid Credentials') unless provider_service.validate_provider_config?
+  end
+
+  def manual_cloud_setup?
+    provider == 'whatsapp_cloud' && provider_config['source'] != 'embedded_signup'
+  end
+
+  def app_secret_required?
+    return false unless manual_cloud_setup?
+
+    previous_config = provider_config_in_database.to_h
+    new_record? || provider_in_database != 'whatsapp_cloud' ||
+      previous_config['app_secret'].present? || previous_config['source'] == 'embedded_signup'
+  end
+
+  def validate_app_secret
+    errors.add(:provider_config, 'App secret is required') if provider_config['app_secret'].blank?
   end
 
   def validate_locations

@@ -18,6 +18,7 @@ export default {
           name: 'automation_list',
           component: () => import('./Index.vue'),
           meta: {
+            reuseOnQueryChange: true,
             featureFlag: FEATURE_FLAGS.AUTOMATIONS,
             permissions: ['administrator'],
           },
