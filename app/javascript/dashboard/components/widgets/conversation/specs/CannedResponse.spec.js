@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import { nextTick } from 'vue';
 import { createStore } from 'vuex';
 import VueDOMPurifyHTML from 'vue-dompurify-html';
 import { domPurifyConfig } from 'shared/helpers/HTMLSanitizer';
@@ -6,7 +7,11 @@ import CannedResponse from '../CannedResponse.vue';
 
 const markup = '<form><input name=field></form><img src=x>';
 
-const mountPicker = ({ searchKey = '', contactName = 'Jane Doe' } = {}) => {
+// The picker renders its content once mounted, so wait a tick before querying it
+const mountPicker = async ({
+  searchKey = '',
+  contactName = 'Jane Doe',
+} = {}) => {
   const store = createStore({
     getters: {
       getCannedResponses: () => [
@@ -22,24 +27,27 @@ const mountPicker = ({ searchKey = '', contactName = 'Jane Doe' } = {}) => {
     actions: { getCannedResponse: () => {} },
   });
 
-  return mount(CannedResponse, {
+  const wrapper = mount(CannedResponse, {
     props: { searchKey, variables: { 'contact.name': contactName } },
     global: {
       plugins: [store, [VueDOMPurifyHTML, domPurifyConfig]],
       stubs: { teleport: true },
     },
   });
+  await nextTick();
+  return wrapper;
 };
 
 const listItem = wrapper => wrapper.find('li');
 
 describe('CannedResponse', () => {
-  it('does not match the contact name filled into a variable', () => {
-    expect(listItem(mountPicker({ searchKey: 'jane' })).exists()).toBe(false);
+  it('does not match the contact name filled into a variable', async () => {
+    const wrapper = await mountPicker({ searchKey: 'jane' });
+    expect(listItem(wrapper).exists()).toBe(false);
   });
 
-  it('highlights the search term in the title and preview', () => {
-    const wrapper = mountPicker({ searchKey: 'hello' });
+  it('highlights the search term in the title and preview', async () => {
+    const wrapper = await mountPicker({ searchKey: 'hello' });
 
     const highlights = listItem(wrapper)
       .findAll('.text-n-blue-text')
@@ -50,8 +58,8 @@ describe('CannedResponse', () => {
 
   it.each(['', 'hello'])(
     'renders markup in variable values as text (search: "%s")',
-    searchKey => {
-      const wrapper = mountPicker({ searchKey, contactName: markup });
+    async searchKey => {
+      const wrapper = await mountPicker({ searchKey, contactName: markup });
 
       const item = wrapper.find('.prose');
       expect(item.find('form').exists()).toBe(false);

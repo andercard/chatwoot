@@ -1048,7 +1048,10 @@ export default {
         this.hideEmojiPicker();
       }
     },
-    async sendMessageAsMultipleMessages(message, copilotAcceptedMessage = null) {
+    async sendMessageAsMultipleMessages(
+      message,
+      copilotAcceptedMessage = null
+    ) {
       const messages = this.getMultipleMessagesPayload(message);
       const lastIndex = messages.length - 1;
       // Each message waits until the provider accepted the previous one, so they reach the customer in order

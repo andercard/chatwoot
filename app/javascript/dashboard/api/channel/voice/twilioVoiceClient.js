@@ -1,8 +1,8 @@
 import { readonly, ref } from 'vue';
 import VoiceAPI from './voiceAPIClient';
 
-// The Twilio SDK is heavy, so it loads on the first call (see initializeDevice).
-let Call;
+// Value of the SDK's CALL_STATE_OPEN; the SDK itself loads on the first call (see initializeDevice).
+const CALL_STATE_OPEN = 'open';
 
 const isConnected = ref(false);
 export const isTwilioCallConnected = readonly(isConnected);
@@ -26,9 +26,7 @@ class TwilioVoiceClient extends EventTarget {
     const { token, account_id } = response || {};
     if (!token) throw new Error('Invalid token');
 
-    const sdk = await import('@twilio/voice-sdk');
-    Call = sdk.Call;
-    const { Device } = sdk;
+    const { Device } = await import('@twilio/voice-sdk');
     this.device = new Device(token, {
       allowIncomingWhileBusy: true,
       disableAudioContextSounds: true,
@@ -64,7 +62,7 @@ class TwilioVoiceClient extends EventTarget {
   sendDigits(digit) {
     if (
       !this.activeConnection ||
-      this.activeConnection.status() !== Call.State.Open
+      this.activeConnection.status() !== CALL_STATE_OPEN
     ) {
       return false;
     }
@@ -115,7 +113,7 @@ class TwilioVoiceClient extends EventTarget {
 
   trackConnection(connection) {
     this.activeConnection = connection;
-    isConnected.value = connection.status() === Call.State.Open;
+    isConnected.value = connection.status() === CALL_STATE_OPEN;
     // The SDK emits reconnected before status() changes back to open.
     ['accept', 'reconnecting', 'reconnected', 'cancel', 'reject'].forEach(
       event => {
