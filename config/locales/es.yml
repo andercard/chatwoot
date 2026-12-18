@@ -408,6 +408,13 @@ es:
         flow_response: 'Envió una respuesta de flujo'
         request_contact_info: 'Would you like to share your phone number with us?'
         unsupported_message: 'Este mensaje no está disponible.'
+        order_message:
+          title:
+            one: "🛒 Pedido del catálogo (%{count} producto)"
+            other: "🛒 Pedido del catálogo (%{count} productos)"
+          item: "• %{quantity} × %{product} — %{currency} %{price}"
+          note: "Nota: %{note}"
+
       voice_call:
         unknown_caller: 'Unknown caller'
         twilio: 'Llamada de voz'

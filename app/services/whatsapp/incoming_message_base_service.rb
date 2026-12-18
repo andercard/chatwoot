@@ -129,7 +129,7 @@ class Whatsapp::IncomingMessageBaseService
   end
 
   def attach_files
-    return if %w[text button interactive location contacts].include?(message_type)
+    return if %w[text button interactive location contacts order].include?(message_type)
 
     attachment_payload = messages_data.first[message_type.to_sym]
     @message.content ||= attachment_payload[:caption]
@@ -190,6 +190,8 @@ class Whatsapp::IncomingMessageBaseService
         response_json: parse_flow_response_json(flow_response[:response_json])
       }.compact
     end
+
+    content_attrs[:order] = message[:order].to_h.deep_stringify_keys if message[:type] == 'order'
 
     content_attrs
   end
