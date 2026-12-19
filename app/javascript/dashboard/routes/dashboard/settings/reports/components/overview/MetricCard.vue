@@ -19,10 +19,10 @@ defineProps({
 
 <template>
   <div
-    class="flex flex-col m-0.5 px-6 py-5 rounded-xl flex-grow text-n-slate-12 shadow outline-1 outline outline-n-container bg-n-solid-2 min-h-[10rem]"
+    class="flex flex-col m-0.5 px-4 sm:px-6 py-5 rounded-xl flex-grow min-w-0 text-n-slate-12 shadow outline-1 outline outline-n-container bg-n-solid-2 min-h-[10rem]"
   >
     <div
-      class="card-header grid w-full mb-6 grid-cols-[repeat(auto-fit,minmax(max-content,50%))] gap-y-2"
+      class="card-header grid w-full mb-6 grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(max-content,50%))] gap-y-2"
     >
       <slot name="header">
         <div class="flex items-center gap-2 flex-row">
@@ -40,14 +40,14 @@ defineProps({
             </span>
           </span>
         </div>
-        <div class="flex flex-row items-center justify-end gap-2">
+        <div class="flex flex-row flex-wrap items-center sm:justify-end gap-2">
           <slot name="control" />
         </div>
       </slot>
     </div>
     <div
       v-if="!isLoading"
-      class="card-body max-w-full w-full ml-auto mr-auto justify-between flex"
+      class="card-body max-w-full w-full min-w-0 ml-auto mr-auto justify-between gap-x-3 flex flex-wrap sm:flex-nowrap"
     >
       <slot />
     </div>
