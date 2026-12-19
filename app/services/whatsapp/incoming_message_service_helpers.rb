@@ -27,12 +27,29 @@ module Whatsapp::IncomingMessageServiceHelpers
   def message_content(message)
     return I18n.t('conversations.messages.whatsapp.flow_response') if message.dig(:interactive, :nfm_reply).present?
 
+    return order_message_content(message[:order]) if message[:type] == 'order'
+
     # TODO: map interactive messages back to button messages in chatwoot
     message.dig(:text, :body) ||
       message.dig(:button, :text) ||
       message.dig(:interactive, :button_reply, :title) ||
       message.dig(:interactive, :list_reply, :title) ||
       message.dig(:name, :formatted_name)
+  end
+
+  # Agents read orders in Spanish regardless of the installation locale.
+  def order_message_content(order)
+    items = Array(order[:product_items])
+    lines = [I18n.t('conversations.messages.whatsapp.order_message.title', count: items.size, locale: :es)]
+    items.each do |item|
+      price = ActiveSupport::NumberHelper.number_to_delimited(item[:item_price], delimiter: '.')
+      lines << I18n.t(
+        'conversations.messages.whatsapp.order_message.item',
+        locale: :es, quantity: item[:quantity], product: item[:product_retailer_id], currency: item[:currency], price: price
+      )
+    end
+    lines << I18n.t('conversations.messages.whatsapp.order_message.note', note: order[:text], locale: :es) if order[:text].present?
+    lines.join("\n")
   end
 
   def parse_flow_response_json(response_json)

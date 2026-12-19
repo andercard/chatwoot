@@ -111,6 +111,12 @@
     "UNSUPPORTED_MESSAGE_WHATSAPP_DETAILS": "For more details, refer to {documentation}.",
     "UNSUPPORTED_MESSAGE_WHATSAPP_LEARN_MORE": "Meta’s documentation",
     "WHATSAPP_FLOW_RESPONSE": "Submitted a flow response",
+    "WHATSAPP_ORDER": {
+      "TITLE": "Catalog order",
+      "PRODUCTS": "no products | {n} product | {n} products",
+      "TOTAL": "Estimated total",
+      "NOTE": "Customer note"
+    },
     "WHATSAPP_REFERRAL": {
       "AD": "Ad"
     },
