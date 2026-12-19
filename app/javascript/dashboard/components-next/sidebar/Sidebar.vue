@@ -1117,15 +1117,6 @@ const menuItems = computed(() => {
             />
           </template>
         </ComposeConversation>
-        <Button
-          v-if="isInstalledApp && !isEffectivelyCollapsed"
-          icon="i-lucide-refresh-cw"
-          color="slate"
-          size="sm"
-          class="dark:hover:!bg-n-slate-9/30 !h-7 !outline-n-weak !text-n-slate-11"
-          :title="t('SIDEBAR.RELOAD_APP')"
-          @click="reloadApp"
-        />
       </div>
     </section>
     <nav
@@ -1170,6 +1161,15 @@ const menuItems = computed(() => {
         <SidebarProfileMenu
           :is-collapsed="isEffectivelyCollapsed"
           @open-key-shortcut-modal="emit('openKeyShortcutModal')"
+        />
+        <Button
+          v-if="isInstalledApp"
+          icon="i-lucide-refresh-cw"
+          color="slate"
+          size="sm"
+          class="flex-shrink-0 dark:hover:!bg-n-slate-9/30 !outline-n-weak !text-n-slate-11"
+          :title="t('SIDEBAR.RELOAD_APP')"
+          @click="reloadApp"
         />
       </div>
     </section>
