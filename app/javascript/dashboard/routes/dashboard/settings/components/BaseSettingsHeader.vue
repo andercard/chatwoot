@@ -136,7 +136,7 @@ usePageCommands(() =>
       </Input>
     </div>
     <div
-      class="flex items-center gap-3 shrink-0"
+      class="flex items-center flex-wrap gap-3 min-w-0 sm:shrink-0 sm:flex-nowrap"
       :class="{ 'flex-row-reverse sm:flex-row': !slots.tabs }"
     >
       <slot name="count" />

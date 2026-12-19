@@ -121,8 +121,10 @@ const table = useVueTable({
 </script>
 
 <template>
-  <div class="flex flex-col flex-1">
-    <Table :table="table" class="max-h-[calc(100vh-21.875rem)]" />
+  <div class="flex flex-col flex-1 min-w-0">
+    <div class="overflow-x-auto">
+      <Table :table="table" class="max-h-[calc(100vh-21.875rem)]" />
+    </div>
     <Pagination
       class="mt-2"
       :table="table"
