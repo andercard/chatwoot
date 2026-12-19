@@ -104,11 +104,11 @@
     "UNSUPPORTED_MESSAGE": "Este mensaje no es compatible. Puedes ver este mensaje en la aplicación de Facebook/Instagram.",
     "UNSUPPORTED_MESSAGE_FACEBOOK": "Este mensaje no es compatible. Puedes ver este mensaje en la aplicación de Facebook Messenger.",
     "UNSUPPORTED_MESSAGE_INSTAGRAM": "Este mensaje no es compatible. Puedes ver este mensaje en la aplicación de Instagram.",
-    "UNSUPPORTED_MESSAGE_TIKTOK": "This message is unsupported. You can view this message on the TikTok app.",
-    "UNSUPPORTED_MESSAGE_WHATSAPP_TITLE": "Message content unavailable",
-    "UNSUPPORTED_MESSAGE_WHATSAPP": "We’re unable to display this message because Meta hasn’t provided its content. This can happen with WhatsApp Coexistence setups. To view the message, please check it in your WhatsApp Business app.",
-    "UNSUPPORTED_MESSAGE_WHATSAPP_DETAILS": "For more details, refer to {documentation}.",
-    "UNSUPPORTED_MESSAGE_WHATSAPP_LEARN_MORE": "Meta’s documentation",
+    "UNSUPPORTED_MESSAGE_TIKTOK": "Este mensaje no es compatible. Puedes ver este mensaje en la aplicación de TikTok.",
+    "UNSUPPORTED_MESSAGE_WHATSAPP_TITLE": "Contenido del mensaje no disponible",
+    "UNSUPPORTED_MESSAGE_WHATSAPP": "No podemos mostrar este mensaje porque Meta no ha entregado su contenido. Esto puede ocurrir en configuraciones de WhatsApp Coexistence. Para verlo, revísalo en tu aplicación de WhatsApp Business.",
+    "UNSUPPORTED_MESSAGE_WHATSAPP_DETAILS": "Para más detalles, consulta {documentation}.",
+    "UNSUPPORTED_MESSAGE_WHATSAPP_LEARN_MORE": "la documentación de Meta",
     "WHATSAPP_FLOW_RESPONSE": "Envió una respuesta de flujo",
     "WHATSAPP_REFERRAL": {
       "AD": "Publicidad"
